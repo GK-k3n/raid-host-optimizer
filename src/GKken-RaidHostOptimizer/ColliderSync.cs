@@ -4,7 +4,7 @@ using BepInEx.Configuration;
 using EFT;
 using UnityEngine;
 
-namespace GKken.FikaHeadlessLite;
+namespace GKken.RaidHostOptimizer;
 
 /// <summary>
 /// The biggest saving. With Physics.autoSyncTransforms, Unity hands all moved colliders to the physics engine before every

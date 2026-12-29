@@ -11,7 +11,7 @@ using JsonType;
 using UnityEngine;
 using UnityEngine.Scripting;
 
-namespace GKken.FikaHeadlessLite;
+namespace GKken.RaidHostOptimizer;
 
 /// <summary>Leaves out data that only matters for picture and sound, and lets go of the last raid's data.</summary>
 internal static class Memory
@@ -20,7 +20,7 @@ internal static class Memory
 
     internal static void Setup(ConfigFile config)
     {
-        bool collector = config.Bind("Memory", "KeepGarbageCollectorOn", true, "Fika.Headless can leave the game's garbage collector switched off during a raid. This keeps it on, so memory grows more slowly.").Value;
+        bool collector = config.Bind("Memory", "KeepGarbageCollectorOn", true, "The headless client can leave the game's garbage collector switched off during a raid. This keeps it on, so memory grows more slowly.").Value;
         _meshes = config.Bind("Memory", "RemoveUnusedMeshFilters", true, "Removes mesh filters without a renderer before the loot is loaded. Colliders stay.").Value;
         _acoustics = config.Bind("Memory", "SkipRoomAcoustics", true, "Does not load the room acoustics (Meta XR) of the map.").Value;
         _release = config.Bind("Memory", "ReleaseAfterRaid", true, "Empties the loot list after the raid and runs the garbage collectors.").Value;
@@ -55,7 +55,7 @@ internal static class Memory
         "RenderStackStructure.PrecipitationOcclusionStructure.PrecipitationObstacleGroup", "TMPro.TMP_Text", "TMPro.TMP_SubMesh", "EFT.AssetsManager.AssetPoolObject",
     };
 
-    /// <summary>Fika.Headless unloads unused assets itself right after this, which then frees the meshes.</summary>
+    /// <summary>The headless client unloads unused assets itself right after this, which then frees the meshes.</summary>
     private static void BeforeGameInit()
     {
         if (!_meshes) return;
@@ -121,7 +121,7 @@ internal static class Memory
         catch (Exception e) { _release = false; Plugin.Logger.LogError($"Release after the raid switched off: {e}"); }
     }
 
-    // Starts 15 s after the raid, when Fika has finished its own work, and spreads the steps over several seconds.
+    // Starts 15 s after the raid, when the headless client has finished its own work, and spreads the steps over several seconds.
     // The .NET collector runs first, because every .NET wrapper keeps its game object alive.
     private static void ReleaseStep()
     {

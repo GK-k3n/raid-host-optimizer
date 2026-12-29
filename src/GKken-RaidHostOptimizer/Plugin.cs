@@ -9,18 +9,19 @@ using EFT;
 using HarmonyLib;
 using UnityEngine;
 
-namespace GKken.FikaHeadlessLite;
+namespace GKken.RaidHostOptimizer;
 
 /// <summary>
-/// For the PC that runs Fika.Headless. Skips work that nobody can see or hear on a machine without picture and sound,
+/// For the PC that hosts raids as a headless client. Skips work that nobody can see or hear on a machine without picture and sound,
 /// and runs a few expensive bot checks less often. On a normal game client the mod does nothing.
 /// </summary>
-[BepInPlugin(Id, "GKken-FikaHeadlessLite", "0.9.0")]
+[BepInPlugin(Id, "GKken-RaidHostOptimizer", "0.9.1")]
 [BepInProcess("EscapeFromTarkov.exe")]
 [BepInDependency("com.fika.headless", BepInDependency.DependencyFlags.SoftDependency)]
+[BepInIncompatibility("com.gkken.fikaheadlesslite")] // the name of this mod up to 0.9.0, both together would patch everything twice
 public sealed class Plugin : BasePlugin
 {
-    internal const string Id = "com.gkken.fikaheadlesslite";
+    internal const string Id = "com.gkken.raidhostoptimizer";
     internal static ManualLogSource Logger;
     private static Harmony _harmony;
     private static int _patched, _wanted;
@@ -30,7 +31,7 @@ public sealed class Plugin : BasePlugin
         Logger = Log;
         if (AccessTools.TypeByName("Fika.Headless.FikaHeadlessPlugin") == null)
         {
-            Logger.LogInfo("Fika.Headless is not installed here, so there is nothing to do");
+            Logger.LogInfo("No headless client (Fika.Headless) found here, so there is nothing to do");
             return;
         }
         if (!Config.Bind("General", "Enabled", true, "Off = same behaviour as without this mod. All settings are read once at start.").Value)

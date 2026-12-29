@@ -4,7 +4,7 @@ using Comfort.Common;
 using EFT;
 using UnityEngine;
 
-namespace GKken.FikaHeadlessLite;
+namespace GKken.RaidHostOptimizer;
 
 /// <summary>One log line per minute, so that you can see whether the PC keeps up.</summary>
 internal static class RaidStatus

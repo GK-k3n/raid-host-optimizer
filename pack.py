@@ -2,7 +2,7 @@
 """pack.py DLL TARGETFOLDER: builds the release ZIP (same input = same file) and prints its SHA-256"""
 import hashlib, os, sys, zipfile
 dll, out = sys.argv[1:3]
-name, version = 'GKken-FikaHeadlessLite', '0.9.0'
+name, version = 'GKken-RaidHostOptimizer', '0.9.1'
 src = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src', name)
 path = os.path.join(out, f'{name}-{version}.zip')
 with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as z:

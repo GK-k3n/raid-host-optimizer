@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds a small copy of your own SPT folder for a Fika headless client. The original folder is only read.
+"""Builds a small copy of your own SPT folder for a headless client. The original folder is only read.
 
     python make_small_copy.py SPT_FOLDER NEW_FOLDER [--processes 4]
 """

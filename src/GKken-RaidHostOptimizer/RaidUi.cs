@@ -4,7 +4,7 @@ using BepInEx.Configuration;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-namespace GKken.FikaHeadlessLite;
+namespace GKken.RaidHostOptimizer;
 
 /// <summary>Menus, mouse picking and input are not calculated during the raid and come back afterwards.</summary>
 internal static class RaidUi

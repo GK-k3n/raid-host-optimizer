@@ -7,22 +7,22 @@ using Fika.Core.Networking;
 using HarmonyLib;
 using UnityEngine;
 
-namespace GKken.FikaHeadlessLite;
+namespace GKken.RaidHostOptimizer;
 
-/// <summary>Frame rate while loading and in the raid, and how often Fika's network thread sends.</summary>
+/// <summary>Frame rate while loading and in the raid, and how often the network thread sends.</summary>
 internal static class Pacing
 {
     private static int _raidRate, _loadingRate, _networkMs, _current;
-    private static System.Reflection.PropertyInfo _fikaRate;
+    private static System.Reflection.PropertyInfo _ownRate;
     private static bool _networkDone, _broken;
     private static float _next;
 
     internal static void Setup(ConfigFile config)
     {
-        _raidRate = config.Bind("Pacing", "RaidFrameRate", 40, new ConfigDescription("Frames per second while the raid is running. 0 = keep the 'Update Rate' of Fika.Headless. Fika needs more than 30 at all times, so leave some reserve.", new AcceptableValueRange<int>(0, 120))).Value;
-        _loadingRate = config.Bind("Pacing", "LoadingFrameRate", 120, new ConfigDescription("Frames per second while the map is loading. Higher values load faster. 0 = keep the setting of Fika.Headless.", new AcceptableValueRange<int>(0, 240))).Value;
-        _networkMs = config.Bind("Pacing", "NetworkThreadMs", 15, new ConfigDescription("Pause of Fika's network thread between two rounds of sending. 0 = keep Fika's value.", new AcceptableValueRange<int>(0, 50))).Value;
-        _fikaRate = AccessTools.Property(AccessTools.TypeByName("Fika.Headless.FikaHeadlessPlugin"), "UpdateRate");
+        _raidRate = config.Bind("Pacing", "RaidFrameRate", 40, new ConfigDescription("Frames per second while the raid is running. 0 = keep the 'Update Rate' of the headless client. A host needs more than 30 at all times, so leave some reserve.", new AcceptableValueRange<int>(0, 120))).Value;
+        _loadingRate = config.Bind("Pacing", "LoadingFrameRate", 120, new ConfigDescription("Frames per second while the map is loading. Higher values load faster. 0 = keep the setting of the headless client.", new AcceptableValueRange<int>(0, 240))).Value;
+        _networkMs = config.Bind("Pacing", "NetworkThreadMs", 15, new ConfigDescription("Pause of the network thread between two rounds of sending. 0 = keep the original value.", new AcceptableValueRange<int>(0, 50))).Value;
+        _ownRate = AccessTools.Property(AccessTools.TypeByName("Fika.Headless.FikaHeadlessPlugin"), "UpdateRate");
     }
 
     internal static void Tick()
@@ -35,14 +35,14 @@ internal static class Pacing
 
     private static void Apply()
     {
-        // Outside of raids Fika.Headless runs at its own very low rate, which is fine
+        // Outside of raids the headless client runs at its own very low rate, which is fine
         if (!Singleton<GameWorld>.Instantiated) { _current = 0; _networkDone = false; return; }
 
         bool raid = Plugin.RaidRunning;
         int rate = raid ? _raidRate : _loadingRate;
-        // RaidFrameRate = 0: Fika.Headless sets its own rate only before loading, so the loading rate has to be undone here
-        if (raid && rate == 0 && _loadingRate > 0) rate = (_fikaRate?.GetValue(null) as ConfigEntry<int>)?.Value ?? 0;
-        // Fika.Headless sets its own rate when a raid starts, so compare with the real value too
+        // RaidFrameRate = 0: the headless client sets its own rate only before loading, so the loading rate has to be undone here
+        if (raid && rate == 0 && _loadingRate > 0) rate = (_ownRate?.GetValue(null) as ConfigEntry<int>)?.Value ?? 0;
+        // The headless client sets its own rate when a raid starts, so compare with the real value too
         if (rate > 0 && (rate != _current || Application.targetFrameRate != rate))
         {
             _current = rate;

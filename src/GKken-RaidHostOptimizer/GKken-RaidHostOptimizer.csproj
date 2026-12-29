@@ -1,11 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <AssemblyName>GKken-FikaHeadlessLite</AssemblyName>
-    <RootNamespace>GKken.FikaHeadlessLite</RootNamespace>
-    <Version>0.9.0</Version>
-    <Product>GKken-FikaHeadlessLite</Product>
-    <Description>Lowers the CPU load of a Fika headless client.</Description>
+    <AssemblyName>GKken-RaidHostOptimizer</AssemblyName>
+    <RootNamespace>GKken.RaidHostOptimizer</RootNamespace>
+    <Version>0.9.1</Version>
+    <Product>GKken-RaidHostOptimizer</Product>
+    <Description>Lowers the CPU load and memory use of a headless client that hosts raids.</Description>
     <Nullable>disable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <DebugType>none</DebugType>

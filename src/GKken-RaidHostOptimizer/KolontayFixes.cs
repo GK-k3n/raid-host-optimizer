@@ -5,7 +5,7 @@ using EFT;
 using Il2CppInterop.Runtime;
 using UnityEngine;
 
-namespace GKken.FikaHeadlessLite;
+namespace GKken.RaidHostOptimizer;
 
 /// <summary>
 /// If one of Kolontay's guards leads the group, the guards search for their boss in every frame and log an error each time,

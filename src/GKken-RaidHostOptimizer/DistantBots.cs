@@ -8,7 +8,7 @@ using Fika.Core.Main.Components;
 using Fika.Core.Main.Players;
 using UnityEngine;
 
-namespace GKken.FikaHeadlessLite;
+namespace GKken.RaidHostOptimizer;
 
 /// <summary>
 /// Optional, off by default. Bots far away from every human keep walking, thinking, seeing and shooting, but their skeleton

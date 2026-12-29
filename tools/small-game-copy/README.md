@@ -1,6 +1,6 @@
 # Small game copy for a headless client
 
-A headless client normally needs the full game, about 85 GB. This tool builds a copy of about 16 GB from **your own** game folder. Your folder is only read, never changed.
+A headless client normally needs the full game, about 85 GB. This tool builds a copy of about 16 GB from **your own** game folder. Your folder is only read, never changed. This is an independent tool, not affiliated with Battlestate Games, Project Fika or the SPT team.
 
 There are no game files in this download. The finished copy consists of Battlestate Games' files, so it is only for your own PCs: **do not share it.**
 
@@ -8,9 +8,9 @@ There are no game files in this download. The finished copy consists of Battlest
 
 ## 1. What you need
 
-- A **working headless client** for SPT 5.0 (SPT, Fika, Fika Headless). It must have hosted at least one raid. If you do not have one yet, start with [Fika's guide](https://wiki.project-fika.com/advanced-features/headless-client).
+- A **working headless client** (SPT 5.0 with Fika 3.0.0 and its headless client 2.0.0). It must have hosted at least one raid. If you do not have one yet, start with the [guide of the Fika team](https://wiki.project-fika.com/advanced-features/headless-client).
 - 25 GB of free space for the copy. The finished copy has about 16 GB.
-- The original game, installed with the BSG Launcher on the PC that runs the headless client. Fika's guide requires this, and the small copy does not replace it.
+- The original game, installed with its official launcher on the PC that runs the headless client. That guide requires this, and the small copy does not replace it.
 - [Python](https://www.python.org/downloads/) 3.10 or newer. If the Windows installer shows the box "Add python.exe to PATH", tick it. Python is only needed on the PC where you build the copy.
 
 You can build the copy on a fast PC and use it on a weak one.
@@ -18,7 +18,7 @@ You can build the copy on a fast PC and use it on a weak one.
 ## 2. Build the copy
 
 1. Close the game, the headless client and `SPT.Server.exe`.
-2. Download this project: on the [main page](https://github.com/GK-k3n/fika-headless-lite) click the green button "Code", then "Download ZIP". Extract the ZIP.
+2. Download this project: on the [main page](https://github.com/GK-k3n/raid-host-optimizer) click the green button "Code", then "Download ZIP". Extract the ZIP.
 3. Open the folder `tools\small-game-copy` in the Windows Explorer, click into the address bar, type `cmd` and press Enter. A black window opens. (If you install Python later, close this window and open a new one.)
 4. Install the two packages that the tool needs:
 
@@ -50,7 +50,7 @@ Steps for C:
 
 1. Prepare the other PC: it needs the original game (see section 1) and the .NET runtimes that SPT needs. The [SPT Installer](https://sp-mod.com/installer) shows what is missing.
 2. Copy the whole new folder to the other PC, for example with a USB drive or over the network.
-3. There, follow steps 1 to 8 in [section 3 of the mod's guide](../../src/GKken-FikaHeadlessLite/README.md#3-headless-client-and-spt-server-on-different-pcs): address of the server, `Force IP`, firewall, sleep mode. Skip the paragraph that starts with "First". If the headless client already has a profile on this server, skip steps 1 and 2 too, keep the `HeadlessConfig.json` you have and only change `BackendUrl`.
+3. There, follow steps 1 to 8 in [section 3 of the mod's guide](../../src/GKken-RaidHostOptimizer/README.md#3-headless-client-and-spt-server-on-different-pcs): address of the server, `Force IP`, firewall, sleep mode. Skip the paragraph that starts with "First". If the headless client already has a profile on this server, skip steps 1 and 2 too, keep the `HeadlessConfig.json` you have and only change `BackendUrl`.
 4. Do not run the old and the new headless client at the same time. They use the same profile.
 
 ## 4. Start and check
@@ -70,10 +70,10 @@ Steps for C:
 | `Not enough free space` | The tool needs 25 GB while it is working. |
 | `Stopped: …`, or the copy contains the file `UNFINISHED - delete this folder.txt` | The copy is not complete. Delete it and start again. |
 | `kept in full size: …` | The tool did not trust its own result for this file and used the original. The copy works, it is just a little bigger. |
-| The headless client stops after `Selected the PVE profile` | A known problem of Fika Headless, see [section 4 of the mod's guide](../../src/GKken-FikaHeadlessLite/README.md#4-if-something-does-not-work). |
+| The headless client stops after `Selected the PVE profile` | A known problem of the headless client, see [section 4 of the mod's guide](../../src/GKken-RaidHostOptimizer/README.md#4-if-something-does-not-work). |
 | `invalid seek position` in the log | Comes from the silent sounds. Harmless in all test raids. |
 
-Other problems: please [report them](https://github.com/GK-k3n/fika-headless-lite/issues) with the text from the black window.
+Other problems: please [report them](https://github.com/GK-k3n/raid-host-optimizer/issues) with the text from the black window.
 
 ## 6. What becomes smaller
 
@@ -91,9 +91,9 @@ Collision, bots, animations, loot, doors and quests stay as they are. After writ
 
 ## 7. Tested with
 
-- **Game:** SPT 5.0.0 (game version 1.3.5.48982), Fika 3.0.0, Fika Headless 2.0.0
+- **Game:** SPT 5.0.0 (game version 1.3.5.48982), Fika 3.0.0 and its headless client 2.0.0
 - **Windows 11:** My ThinkPad L14 (Core i5-1135G7, 16 GB memory) runs from such a small copy, including real raids with one player. That copy came from an earlier version of this tool; more than 99.9 % of the game data files are identical to those from the current version.
-- **Linux with Proton:** A copy from the current version hosted test raids without human players on Factory, Streets of Tarkov and Woods at 40 frames per second. The earlier copy loaded all 11 maps.
+- **Linux with Proton:** A copy from the current version hosted test raids without human players on Factory, Streets and Woods at 40 frames per second. The earlier copy loaded all 11 maps.
 - **The build itself** has run on Linux so far. It uses nothing that only exists there. If it stops on Windows, please report it.
 
 ## 8. Good to know
@@ -101,6 +101,6 @@ Collision, bots, animations, loot, doors and quests stay as they are. After writ
 - **Only for a headless client.** You cannot play with this copy: almost all pictures and most sounds are missing.
 - After every game or SPT update, build the copy again from the updated full folder.
 - The copy contains your mods and settings. Mods can be changed in the copy as usual.
-- The mod [Fika Headless Lite](../../src/GKken-FikaHeadlessLite/README.md) lowers the CPU load and memory use. It works with and without the small copy, and the small copy works with and without the mod.
+- The mod [Raid Host Optimizer](../../src/GKken-RaidHostOptimizer/README.md) lowers the CPU load and memory use. It works with and without the small copy, and the small copy works with and without the mod.
 
-Not affiliated with Battlestate Games, Project Fika or the SPT team. MIT licence, see `LICENSE` in the main folder. Written with AI assistance (Claude).
+MIT licence, see `LICENSE` in the main folder. Written with AI assistance (Claude).

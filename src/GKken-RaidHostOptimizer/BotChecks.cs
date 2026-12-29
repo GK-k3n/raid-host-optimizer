@@ -4,7 +4,7 @@ using BepInEx.Configuration;
 using EFT;
 using UnityEngine;
 
-namespace GKken.FikaHeadlessLite;
+namespace GKken.RaidHostOptimizer;
 
 /// <summary>Runs two bot checks less often and stops a few effects that need a picture or sound.</summary>
 internal static class BotChecks
