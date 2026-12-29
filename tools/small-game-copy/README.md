@@ -101,6 +101,6 @@ Collision, bots, animations, loot, doors and quests stay as they are. After writ
 - **Only for a headless client.** You cannot play with this copy: almost all pictures and most sounds are missing.
 - After every game or SPT update, build the copy again from the updated full folder.
 - The copy contains your mods and settings. Mods can be changed in the copy as usual.
-- The mod [GKken-FikaHeadlessLite](../../src/GKken-FikaHeadlessLite/README.md) lowers the CPU load and memory use. It works with and without the small copy, and the small copy works with and without the mod.
+- The mod [Fika Headless Lite](../../src/GKken-FikaHeadlessLite/README.md) lowers the CPU load and memory use. It works with and without the small copy, and the small copy works with and without the mod.
 
 Not affiliated with Battlestate Games, Project Fika or the SPT team. MIT licence, see `LICENSE` in the main folder. Written with AI assistance (Claude).

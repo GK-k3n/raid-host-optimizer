@@ -4,7 +4,7 @@ Run a [Fika](https://github.com/project-fika) headless client for SPT 5.0 on a w
 
 | | What it is for | Guide |
 |---|---|---|
-| **GKken-FikaHeadlessLite** | a mod for the headless client: far less CPU load, less memory | [Setup, settings, help, tested hardware](src/GKken-FikaHeadlessLite/README.md) |
+| **Fika Headless Lite** | a mod for the headless client: far less CPU load, less memory | [Setup, settings, help, tested hardware](src/GKken-FikaHeadlessLite/README.md) |
 | **Small game copy** | a tool that builds a copy of about 16 GB from your own 85 GB game folder | [Guide step by step](tools/small-game-copy/README.md) |
 
 **Tested on a ThinkPad L14** (Core i5-1135G7, 16 GB memory, Windows 11): Streets of Tarkov with 40 to 45 bots at a steady 40 frames per second.

@@ -1,6 +1,8 @@
-# GKken-FikaHeadlessLite
+# Fika Headless Lite
 
 Lets a Fika headless client run on a weaker PC. For SPT 5.0.0 and 5.0.1 with Fika 3.0.0 and Fika Headless 2.0.0.
+
+The files and folders of this mod are called `GKken-FikaHeadlessLite`.
 
 A headless client is a second copy of the game without a picture. It hosts the raid and calculates the bots, so your gaming PC has less to do. Normally it needs a strong PC and the full game. This project makes it lighter in two independent ways:
 
